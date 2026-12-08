@@ -27,7 +27,7 @@ message.o: message.c message.h
 
 inspect: all
 	file $(TARGET) $(LIBRARY)
-	$(READELF) -d $(TARGET)
+	$(READELF) --dyn-syms -d $(TARGET) $(LIBRARY)
 
 clean:
 	$(RM) $(TARGET) $(LIBRARY) $(OBJECTS)
